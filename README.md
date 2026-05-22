@@ -23,7 +23,7 @@ sudo nmap -sV -sC 10.129.2.60
 
 This type of scan is useful during the initial reconnaissance phase because it provides a quick overview of the target system and helps identify potential attack vectors.
 
-Scan Results
+### Scan Results
 
 The scan revealed several open ports, including SMB services running on port 445, which is commonly associated with Windows file sharing.
 
