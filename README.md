@@ -1,5 +1,11 @@
 # HTB - Blue
 
+## Machine Information
+
+- Difficulty: Easy
+- OS: Windows
+- Status: Retired
+
 Blue is a Windows machine vulnerable to the EternalBlue exploit (MS17-010 / CVE-2017-0144), which affects multiple versions of Microsoft Windows:
 
 - Windows Vista
@@ -18,8 +24,8 @@ I started by performing an Nmap scan against the target machine to identify open
 sudo nmap -sV -sC 10.129.2.60
 ```
 ### Scan Explanation
--sV enables version detection, allowing Nmap to identify service versions running on open ports.
--sC runs Nmap's default script set, which performs basic enumeration and vulnerability-related checks against discovered services.
+- `-sV` enables version detection, allowing Nmap to identify service versions running on open ports.
+- `-sC` runs Nmap's default script set, which performs basic enumeration and vulnerability-related checks against discovered services.
 
 This type of scan is useful during the initial reconnaissance phase because it provides a quick overview of the target system and helps identify potential attack vectors.
 
@@ -45,7 +51,7 @@ To interact with the SMB service and check for accessible shares, I used `smbcli
 smbclient -L \\\\110.129.2.60
 ```
 ### Command Explanation
--L lists available SMB shares on the target.
+- `-L` lists available SMB shares on the target.
 
 This is useful during SMB enumeration because some systems allow anonymous access to shared resources or reveal useful information without authentication.
 
@@ -208,3 +214,17 @@ After successfully escalating privileges to NT AUTHORITY\SYSTEM, I retrieved the
 - How MS17-010 affects outdated Windows systems
 - Basic usage of Metasploit for exploitation
 - Understanding the reconnaissance workflow
+
+## 8. Mitigation Recommendations
+
+The system was vulnerable to EternalBlue (MS17-010), a critical vulnerability affecting the SMBv1 protocol. Exploitation allowed remote code execution without authentication, resulting in complete system compromise.
+
+To mitigate this vulnerability, the following actions are recommended:
+
+- Apply Microsoft's security update MS17-010 and ensure all systems are regularly patched.
+- Disable SMBv1 across the environment, as the protocol is deprecated and contains multiple security weaknesses.
+- Restrict SMB access using firewall rules and network segmentation to limit exposure to trusted hosts only.
+- Implement vulnerability scanning and patch management processes to identify and remediate outdated systems.
+- Monitor SMB traffic and configure intrusion detection systems to detect exploitation attempts against SMB services.
+
+These measures significantly reduce the
