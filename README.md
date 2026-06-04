@@ -5,6 +5,7 @@
 - Difficulty: Easy
 - OS: Windows
 - Status: Retired
+- Access: VIP
 
 Blue is a Windows machine vulnerable to the EternalBlue exploit (MS17-010 / CVE-2017-0144), which affects multiple versions of Microsoft Windows:
 
