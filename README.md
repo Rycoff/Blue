@@ -1,6 +1,6 @@
 # HTB - Blue
 
-## Machine Information
+### Machine Information
 
 - Difficulty: Easy
 - OS: Windows
@@ -227,4 +227,8 @@ To mitigate this vulnerability, the following actions are recommended:
 - Implement vulnerability scanning and patch management processes to identify and remediate outdated systems.
 - Monitor SMB traffic and configure intrusion detection systems to detect exploitation attempts against SMB services.
 
-These measures significantly reduce the
+These measures significantly reduce the risk of remote code execution attacks and lateral movement within the network.
+
+## 9. Key Takeway
+
+Importance of patch management and legacy protocol removal.
